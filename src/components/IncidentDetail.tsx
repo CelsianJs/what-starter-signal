@@ -22,8 +22,9 @@ export function IncidentDetail({ incident, renderedAt }: { incident?: Incident; 
           ))}
         </div>
       </section>
-      <p class="mono">Rendered <time datetime={renderedAt}>{renderedAt}</time>; cached for 45-second incident-read bursts.</p>
-      <p>Fictional status data. This route demonstrates cached incident detail rendering, not live monitoring.</p>
+      <p class="mono">Rendered <time datetime={renderedAt}>{renderedAt}</time>; cached for 45 seconds on the Node server.</p>
+      <p>On Vura Workers it renders on every request until Worker pages get an ISR cache.</p>
+      <p>Fictional status data. This route demonstrates server-rendered incident detail, not live monitoring.</p>
     </Layout>
   );
 }

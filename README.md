@@ -2,7 +2,7 @@
 
 Signal is a fictional infrastructure status starter for What Framework and Vura. It demonstrates:
 
-- cached server-rendered pages with `mode: 'server'`, `revalidate`, and cache tags;
+- server-rendered pages with `mode: 'server'`, `revalidate`, and cache tags, cached on the Node server (on Vura Workers they render per request until Worker pages get an ISR cache);
 - uncached request-time server rendering without `revalidate`;
 - a bounded serverless health API;
 - incident detail routes and a real 404;
@@ -24,7 +24,7 @@ npm run dev
 
 Open the printed Vura URL and try:
 
-- `/` for the cached status overview.
+- `/` for the status overview, cached on the Node server.
 - `/snapshot` for a timestamp that changes on each request.
 - `/incidents/aurora-latency` for a server-rendered incident timeline.
 - `/api/health` for JSON from the same dataset.
@@ -60,7 +60,7 @@ Planned public repo: `CelsianJs/what-starter-signal`.
 
 ## Source map for agents
 
-- `src/pages/index.tsx` — cached ISR status overview.
+- `src/pages/index.tsx`: ISR status overview, cached on the Node server.
 - `src/pages/snapshot.tsx` — uncached request-time SSR proof.
 - `src/pages/incidents/aurora-latency.tsx` — server-rendered incident detail.
 - `src/api/health.ts` — bounded serverless API route.

@@ -26,7 +26,7 @@ const { incident, renderedAt } = useLoaderData<typeof loader>();`}</pre>
         </section>
         <section class="panel">
           <h2>Server pages</h2>
-          <p><code>src/pages/index.tsx</code> exports <code>mode: 'server'</code>, <code>revalidate: 30</code>, and <code>tags</code>. Its loader returns a timestamp read with <code>useLoaderData</code>, so the product UI can show a real ISO render stamp instead of fallback copy.</p>
+          <p><code>src/pages/index.tsx</code> exports <code>mode: 'server'</code>, <code>revalidate: 30</code>, and <code>tags</code>. Its loader returns a timestamp read with <code>useLoaderData</code>, so the product UI can show a real ISO render stamp instead of fallback copy. On the Node server, reads inside the 30 seconds reuse the rendered HTML. On Vura Workers the pages Worker has no ISR cache yet, so every request renders.</p>
           <pre>{`export const page = {
   mode: 'server',
   revalidate: 30,
