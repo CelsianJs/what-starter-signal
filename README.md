@@ -52,7 +52,9 @@ npx vura-platform projects
 npm run deploy:vura
 ```
 
-Use `npm run deploy:vura:prod` for production after root review. The starter pins `vura-platform@0.3.0`.
+Use `npm run deploy:vura:prod` for production after root review. The starter pins `vura-platform@0.4.0`.
+
+On Vura's serverless backend the server pages run as Workers. That needs Vura's Worker pages, which come after Vura 0.11.0. A build with Vura 0.11.0 places the server pages on a hot server instead.
 
 Planned public repo: `CelsianJs/what-starter-signal`.
 
