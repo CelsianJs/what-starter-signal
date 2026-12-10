@@ -19,7 +19,7 @@
 - Vura 0.8.3 requires `export const page` config values to be statically literal. Helper calls, dataset-derived identifiers, and template literals in page config are rejected during route scanning, so repeated single-line head strings are intentional. A follow-up browser pass also caught that escaped `\\n` inside head strings renders visibly; the fixed pages avoid escape sequences entirely.
 - Design/runtime review found the page components were expecting loader return values as top-level props, so the public UI printed `unknown` instead of proving SSR/cache timing. The fix imports `useLoaderData` from `@celsian/vura-core` in overview, incident, and snapshot pages, then renders compact ISO timestamps in product UI and keeps the implementation explanation on `/build`.
 - A hosted review also found `/styles.css` returning 404 on the deployed Vura URL while local Vura served `200 text/css`; the platform public-asset delivery fix is owned separately. Signal now has browser smoke coverage for local stylesheet status, content type, source token, and computed mono styling so the app cannot look like unstyled browser defaults in local verification.
-- The default `vura.config.ts` intentionally has no managed adapter. Local `npm run build` and `npm run verify` stay offline and require no Vura credentials. Publishing still uses the separate pinned `vura-platform@0.3.0` deploy scripts after root review.
+- The default `vura.config.ts` intentionally has no managed adapter. Local `npm run build` and `npm run verify` stay offline and require no Vura credentials. Publishing still uses the separate pinned `vura-platform@0.4.0` deploy scripts after root review.
 
 Before:
 
@@ -57,6 +57,14 @@ await expect.poll(() => page.locator('body').innerText()).not.toContain('\\n');
 - `npm run verify` — unit tests, offline Vura build, and browser smoke. A required follow-up run used `VURA_TOKEN` and team env vars explicitly unset to prove no hosted adapter/auth path is needed for local verification.
 - Runtime proof: browser test fetches `/` twice and `/snapshot` twice to compare cached vs uncached bodies.
 - Visual proof: desktop and mobile screenshots are written to `test-results/screenshots`.
+
+## Upgrade to Vura 0.11.0 and What Framework 0.16.1
+
+- Vura 0.11.0 depends on `what-framework` `^0.16.0`, which excludes 0.17. The starter pins What Framework and What Compiler 0.16.1, so the install has one copy of the framework.
+- No source change was needed. Unit tests, the build and the browser suite pass unchanged.
+- `/api/health` keeps `compute: { class: 'function' }`. On Vura's serverless backend the Function class runs as a Worker.
+- Server pages run as Workers only with Vura's Worker pages, which are newer than 0.11.0. Built with 0.11.0, the manifest has no `functions` table, and the platform places the server pages on a hot server.
+- On Workers, the pages Worker has no ISR cache. `/`, `/incidents/aurora-latency` and `/incidents/webhook-retry-spike` declare `revalidate`, but render on each request there. The Node server still caches them.
 
 ## Known limitations
 

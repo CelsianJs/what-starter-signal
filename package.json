@@ -18,9 +18,9 @@
     "deploy:vura:prod": "npm run build && vura-platform deploy --prod"
   },
   "dependencies": {
-    "@celsian/vura-core": "0.8.3",
-    "@celsian/vura-cli": "0.8.3",
-    "what-framework": "0.13.10"
+    "@celsian/vura-core": "0.11.0",
+    "@celsian/vura-cli": "0.11.0",
+    "what-framework": "0.16.1"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -29,7 +29,7 @@
     "typescript": "^5.9.0",
     "vite": "6.4.3",
     "vitest": "4.1.11",
-    "what-compiler": "0.13.10",
-    "vura-platform": "0.3.0"
+    "what-compiler": "0.16.1",
+    "vura-platform": "0.4.0"
   }
 }
