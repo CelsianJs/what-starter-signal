@@ -60,7 +60,7 @@ Planned public repo: `CelsianJs/what-starter-signal`.
 
 ## Source map for agents
 
-- `src/pages/index.tsx` — ISR status overview, cached on the Node server.
+- `src/pages/index.tsx`: ISR status overview, cached on the Node server.
 - `src/pages/snapshot.tsx` — uncached request-time SSR proof.
 - `src/pages/incidents/aurora-latency.tsx` — server-rendered incident detail.
 - `src/api/health.ts` — bounded serverless API route.
