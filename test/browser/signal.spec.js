@@ -15,8 +15,10 @@ test('server rendered pages and API respond', async ({ page, request }, testInfo
   await page.goto('/');
   await expect.poll(() => page.locator('body').innerText()).not.toContain('\\n');
   await expect(page.getByRole('heading', { name: /systems under watch/i })).toBeVisible();
-  await expect(page.getByText('cached server overview')).toBeVisible();
-  await expect(page.getByText(/Cached overview · revalidates every 30 seconds/i)).toBeVisible();
+  await expect(page.getByText('server-rendered overview')).toBeVisible();
+  await expect(page.getByText(/Cached for 30 seconds on the Node server/)).toBeVisible();
+  await expect(page.getByText(/On Vura Workers it renders on every request/)).toBeVisible();
+  await expect(page.getByText(/revalidates every 30 seconds/i)).toHaveCount(0);
   await expect(page.getByText(/unknown/i)).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/Avenir|Segoe/i);
   await expect.poll(() => page.locator('.mono').first().evaluate((node) => getComputedStyle(node).fontFamily)).toMatch(/mono|Menlo/i);
@@ -27,7 +29,8 @@ test('server rendered pages and API respond', async ({ page, request }, testInfo
 
   await page.goto('/incidents/aurora-latency');
   await expect(page.getByRole('heading', { name: /elevated event ingestion latency/i })).toBeVisible();
-  await expect(page.getByText(/Rendered .*cached for 45-second incident-read bursts/)).toBeVisible();
+  await expect(page.getByText(/Rendered .*cached for 45 seconds on the Node server/)).toBeVisible();
+  await expect(page.getByText(/On Vura Workers it renders on every request/)).toBeVisible();
   await expect(page.getByText(/unknown/i)).toHaveCount(0);
   await expectNoHorizontalOverflow(page);
   await page.screenshot({ path: `test-results/screenshots/signal-incident-${testInfo.project.name}.png`, fullPage: true });

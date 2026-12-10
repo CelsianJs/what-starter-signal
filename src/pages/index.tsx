@@ -7,8 +7,8 @@ export const page = {
   revalidate: 30,
   tags: ['signal-overview'],
   title: 'Signal Works status',
-  meta: [{ name: 'description', content: 'Fictional infrastructure status starter with Vura ISR.' }],
-  head: '<meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="robots" content="noindex"> <meta name="description" content="A fictional infrastructure status page rendered with cached server output on Vura."> <link rel="stylesheet" href="/styles.css">',
+  meta: [{ name: 'description', content: 'Fictional infrastructure status starter with Vura server pages.' }],
+  head: '<meta name="viewport" content="width=device-width, initial-scale=1"> <meta name="robots" content="noindex"> <meta name="description" content="A fictional infrastructure status page rendered on the server by Vura."> <link rel="stylesheet" href="/styles.css">',
 };
 
 export function loader() {
@@ -29,7 +29,7 @@ export default function Overview() {
     <Layout>
       <section class="hero">
         <div>
-          <p class="eyebrow">cached server overview</p>
+          <p class="eyebrow">server-rendered overview</p>
           <h1>{totals.headline}</h1>
           <p>
             Signal Works is a fictional infrastructure status product for rehearsing calm incident communication without connecting to real telemetry.
@@ -38,7 +38,8 @@ export default function Overview() {
         <aside class="panel">
           <p class="eyebrow">render stamp</p>
           <p class="mono">{stamp(renderedAt)} UTC</p>
-          <p>Cached overview · revalidates every 30 seconds · <time datetime={renderedAt}>{renderedAt}</time></p>
+          <p>Cached for 30 seconds on the Node server · <time datetime={renderedAt}>{renderedAt}</time></p>
+          <p>On Vura Workers it renders on every request until Worker pages get an ISR cache.</p>
           <p class="fictional">Fictional status data. No live provider is connected.</p>
         </aside>
       </section>

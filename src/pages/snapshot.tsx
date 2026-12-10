@@ -19,7 +19,7 @@ export default function Snapshot() {
     <Layout section="snapshot">
       <p class="eyebrow">private no-store server render</p>
       <h1>Every request gets a fresh operator snapshot.</h1>
-      <p>This page deliberately omits <code>revalidate</code>; it is the companion to the cached overview.</p>
+      <p>This page deliberately omits <code>revalidate</code>; unlike the overview, it is never cached.</p>
       <section class="panel">
         <p>Checked at</p>
         <p class="snapshot-stamp">{props.checkedAt}</p>
